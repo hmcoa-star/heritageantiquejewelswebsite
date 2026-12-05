@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Antique Jewels at 5 Times Square</title>
+<meta name="description" content="Pieces from the Heritage Antique Jewels collection on the screens of 5 Times Square, New York, 16–18 December 2026.">
+<!-- Landing page for the Times Square QR code. Kept out of search results so visits here are QR scans. -->
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://heritageantiquejewels.com/times-square">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Heritage Antique Jewels">
+<meta property="og:title" content="Heritage Antique Jewels at 5 Times Square">
+<meta property="og:description" content="Pieces from our collection on the screens of 5 Times Square, New York, 16–18 December 2026.">
+<meta property="og:url" content="https://heritageantiquejewels.com/times-square">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='30' y='30' width='40' height='40' transform='rotate(45 50 50)' fill='%23C9A76B'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.ts-head{padding:90px 0 40px;text-align:center}
+.ts-head h1{font-size:clamp(34px,5vw,64px);letter-spacing:.05em;margin:16px 0 18px}
+.ts-head p{color:rgba(245,240,231,.75);max-width:52ch;margin:0 auto;font-size:17px}
+.ts-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 0}
+.ts-section{border-top:1px solid rgba(201,167,107,.18);padding:60px 0 20px}
+.ts-section h2{font-size:28px;letter-spacing:.06em;text-align:center;margin:12px 0 36px}
+#ts-grid{grid-template-columns:repeat(auto-fit,minmax(240px,300px));justify-content:center;padding-bottom:50px}
+@media (max-width:900px){#ts-grid{grid-template-columns:repeat(2,1fr)}}
+.ts-note{text-align:center;color:rgba(245,240,231,.6);font-size:14px;max-width:52ch;margin:-14px auto 90px}
+@media (max-width:700px){.ts-head{padding:56px 0 28px}.ts-actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><nav class="left" aria-label="Collection"><a href="/collection?type=rings">Rings</a><a href="/collection?type=earrings">Earrings</a><a href="/collection?type=necklaces">Necklaces</a><a href="/collection?type=bracelets">Bracelets</a><a href="/collection?type=brooches">Brooches</a></nav>
+<a class="logo" href="/"><span class="word">HERITAGE</span><span class="sub">Antique Jewels</span></a>
+<nav class="right" aria-label="Main"><a class="keep" href="/collection">Collection</a><a href="/#story">The House</a><a href="/#enquire">Contact</a></nav></div></header>
+
+<main><div class="wrap">
+<section class="ts-head">
+<span class="eyebrow">5 Times Square · New York · 16–18 December 2026</span>
+<h1>Heritage Antique Jewels at Times Square</h1>
+<p>For three evenings in December, pieces from our collection appear on the screens of 5 Times Square, as part of DISIVA's MADE OF NOW exhibition. Every piece on screen is in our collection.</p>
+<div class="ts-actions">
+<a class="btn solid" href="/collection">View the collection</a>
+<a class="btn" id="ts-enquire" href="#">Enquire by email</a>
+<a class="btn" data-wa="the pieces shown at Times Square" hidden href="#">Enquire on WhatsApp</a>
+</div>
+</section>
+
+<section class="ts-section">
+<span class="eyebrow" style="display:block;text-align:center">The pieces on screen</span>
+<h2>From the collection</h2>
+<div class="grid" id="ts-grid"></div>
+<p class="ts-note">Condition reports on request · Insured, tracked worldwide shipping</p>
+</section>
+</div></main>
+
+<footer><div class="wrap foot"><div><a class="logo" href="/"><span class="word">HERITAGE</span><span class="sub">Antique Jewels</span></a><p data-cities hidden style="margin-top:14px"></p></div><nav aria-label="Footer"><a href="/collection">Collection</a><a href="/#story">The House</a><a href="/#enquire">Sell to us</a><a data-ig hidden href="#">Instagram</a><a data-dibs hidden href="#">1stDibs</a></nav><small>© 2026 Heritage Antique Jewels</small></div></footer>
+
+<script src="/data/site.js"></script><script src="/data/pieces.js"></script><script src="/assets/site.js"></script>
+<script>
+/* =====================================================================
+   THE PIECES SHOWN ON THE TIMES SQUARE SCREENS
+   List the ids (from data/pieces.js) of the pieces in the billboard film,
+   in the order they appear. Pieces not found in pieces.js are skipped.
+   ===================================================================== */
+var TIMES_SQUARE_PIECES = [
+  "enamel-bird-of-paradise-brooch",
+  "art-deco-bird-of-paradise-emerald-brooch"
+];
+
+(function () {
+  var all = window.PIECES || [], S = window.SITE || {};
+  var list = TIMES_SQUARE_PIECES.map(function (id) {
+    return all.filter(function (p) { return p.id === id && !p.hidden; })[0];
+  }).filter(Boolean);
+  // Pieces from data/pieces.js link to pieces/<id>.html, which needs the site root as base.
+  document.getElementById('ts-grid').innerHTML = list.map(function (p) { return window.HAJ.card(p, '/'); }).join('');
+  var subject = 'Enquiry from Times Square';
+  var body = 'Hello, I saw your pieces at 5 Times Square and would like to know more about:\n\n';
+  document.getElementById('ts-enquire').href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+})();
+</script>
+</body></html>
