@@ -98,3 +98,28 @@ footer{background:var(--deep);color:rgba(245,240,231,.65);padding:60px 0 36px;fo
 }
 @media (max-width:700px){.filters{align-items:stretch}.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 @media (max-width:480px){.card .info{padding:14px}.card h3{font-size:15px}}
+
+/* ---------- wish list form, sold pieces ---------- */
+.wish{display:grid;gap:16px;text-align:left;max-width:640px}
+.wish label{display:grid;gap:8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.wish label i{font-style:normal;letter-spacing:.1em;text-transform:none;opacity:.7}
+.wish input,.wish textarea{font:inherit;font-size:15px;letter-spacing:normal;text-transform:none;color:inherit;background:transparent;border:1px solid currentColor;border-color:rgba(201,167,107,.45);padding:12px 14px;width:100%;border-radius:0}
+.wish input:focus,.wish textarea:focus{outline:none;border-color:var(--gold)}
+.wish textarea{resize:vertical;min-height:84px}
+.wish-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wish .btn{justify-self:start}
+.wish .btn[disabled]{opacity:.5;cursor:wait}
+.wish .hp{position:absolute;left:-9999px;opacity:0}
+.wish-msg{font-size:15px;color:inherit}
+.wish-small{font-size:12px;opacity:.6}
+.wish-more{margin-top:26px;border-top:1px solid rgba(245,240,231,.14);padding-top:18px}
+.wish-more summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pale-gold);list-style-position:inside}
+.wish-more .wish{margin-top:20px}
+.sold-box{margin-bottom:22px}
+.sold-note{font-family:var(--display);font-size:24px;color:var(--pale-gold);margin-bottom:8px}
+.sold-sub{color:rgba(245,240,231,.7);margin-bottom:22px;font-size:15px}
+.cta .wish{margin:0 auto 40px;color:var(--ink)}
+.cta .wish label{color:var(--ink)}
+.cta .wish input,.cta .wish textarea{border-color:rgba(26,26,23,.3)}
+.cta .wish .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+@media (max-width:700px){.wish-row{grid-template-columns:1fr}.wish .btn{width:100%}}

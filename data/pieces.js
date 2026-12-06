@@ -22,7 +22,11 @@
 
    3. Zip the site folder and upload it to Cloudflare. The piece appears in the
       collection and era pages straight away.
-   To hide a sold piece without deleting it, add:  hidden: true,
+   WHEN A PIECE SELLS, add:  sold: true,
+   Its page stays online and says it has found a new home, shows similar pieces still
+   available and offers to tell the visitor when something like it arrives.
+   It disappears from the collection, the era counts and "similar pieces" everywhere.
+   To withdraw a piece without calling it sold, add:  hidden: true,  (same behaviour).
    ===================================================================== */
 window.PIECES = [
   {

@@ -135,6 +135,31 @@ nav.scrolled .nav-inner{padding:14px 40px}
 .card .add{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:3px;transition:color .3s,border-color .3s;white-space:nowrap}
 .card .add:hover{color:var(--ivory);border-color:var(--ivory)}
 
+[hidden]{display:none!important}
+/* ---------- wish list form, sold pieces ---------- */
+.wish{display:grid;gap:16px;text-align:left;max-width:640px}
+.wish label{display:grid;gap:8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.wish label i{font-style:normal;letter-spacing:.1em;text-transform:none;opacity:.7}
+.wish input,.wish textarea{font:inherit;font-size:15px;letter-spacing:normal;text-transform:none;color:inherit;background:transparent;border:1px solid currentColor;border-color:rgba(201,167,107,.45);padding:12px 14px;width:100%;border-radius:0}
+.wish input:focus,.wish textarea:focus{outline:none;border-color:var(--gold)}
+.wish textarea{resize:vertical;min-height:84px}
+.wish-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wish .btn{justify-self:start}
+.wish .btn[disabled]{opacity:.5;cursor:wait}
+.wish .hp{position:absolute;left:-9999px;opacity:0}
+.wish-msg{font-size:15px;color:inherit}
+.wish-small{font-size:12px;opacity:.6}
+.wish-more{margin-top:26px;border-top:1px solid rgba(245,240,231,.14);padding-top:18px}
+.wish-more summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pale-gold);list-style-position:inside}
+.wish-more .wish{margin-top:20px}
+.sold-box{margin-bottom:22px}
+.sold-note{font-family:var(--display);font-size:24px;color:var(--pale-gold);margin-bottom:8px}
+.sold-sub{color:rgba(245,240,231,.7);margin-bottom:22px;font-size:15px}
+.cta .wish{margin:0 auto 40px;color:var(--ink)}
+.cta .wish label{color:var(--ink)}
+.cta .wish input,.cta .wish textarea{border-color:rgba(26,26,23,.3)}
+.cta .wish .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+@media (max-width:700px){.wish-row{grid-template-columns:1fr}.wish .btn{width:100%}}
 /* ---------- story ---------- */
 .story{background:var(--ivory);color:var(--ink);padding:150px 0}
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
@@ -144,6 +169,7 @@ nav.scrolled .nav-inner{padding:14px 40px}
 .story-copy .eyebrow{display:block;margin-bottom:18px}
 .story-copy h2{font-size:clamp(32px,3.8vw,50px);letter-spacing:.04em;margin-bottom:26px}
 .story-copy>p{color:rgba(26,26,23,.68);max-width:50ch;margin-bottom:16px}
+.story-copy>p.story-p:last-of-type{font-family:var(--display);font-size:22px;color:var(--ink);margin:6px 0 34px}
 .steps{margin-top:44px;display:grid;gap:0;border-top:1px solid rgba(26,26,23,.16)}
 .step{display:grid;grid-template-columns:70px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid rgba(26,26,23,.16)}
 .step .n{font-family:var(--display);font-size:15px;letter-spacing:.28em;color:#8a6b3c;padding-top:3px}
@@ -539,11 +565,15 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
     <div class="story-copy">
       <span class="eyebrow reveal">The House</span>
       <h2 class="reveal">Every jewel arrives with a history</h2>
-      <p class="reveal">Heritage Antique Jewels exists for people who believe a jewel should have a story before it has an owner. We source from estates, auctions and private collections across Europe — then research, authenticate, and sensitively restore each piece before it enters the vitrine.</p>
+      <p class="reveal story-p">Our story starts more than twenty years ago, with rough diamonds in Africa and Brazil, where we learned to spot the extraordinary sitting quietly in the ordinary. Somewhere along the way we realised: a diamond, however beautiful, can always be cut again. An antique jewel cannot. Each is the only one of its kind, made by someone who gave weeks or months of their life to it, chasing perfection by hand. When it&rsquo;s gone, it&rsquo;s gone forever.</p>
+      <p class="reveal story-p">Maybe we were always going to end up here. Our founder always loved history, and an antique jewel is the best history lesson there is: one you can hold in your hand. Behind every piece there was a life. A ring someone said yes to. A brooch pinned on for every important day of a woman&rsquo;s life. Somebody made these things one at a time, and somebody loved them enough to keep them safe for a hundred years or more.</p>
+      <p class="reveal story-p">For years we sold only to the trade. We loved the work, but we rarely met the people who would wear the pieces. Now we sell directly to you: the person who will open the box and feel that small jolt in the chest, the same one we felt when we first held it. We only buy what we&rsquo;d keep.</p>
+      <p class="reveal story-p">These jewels have outlived everyone who ever wore them, and they will outlive us too. Our part is short: to find them, care for them, and choose who they go to next. Someone who will love them as much as we did, and become part of their story.</p>
+      <p class="reveal story-p">Maybe that&rsquo;s you.</p>
       <div class="steps">
         <div class="step reveal">
           <span class="n">I</span>
-          <div><h4>Sourced</h4><p>Found in estates and private collections, chosen for beauty, condition and character.</p></div>
+          <div><h4>Sourced</h4><p>Chosen one at a time, for beauty, condition and character.</p></div>
         </div>
         <div class="step reveal">
           <span class="n">II</span>
@@ -572,7 +602,8 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
   <div class="wrap">
     <span class="eyebrow reveal">Buying &amp; Selling</span>
     <h2 class="reveal">Looking for something? Parting with something?</h2>
-    <p class="reveal">Tell us what you're searching for and we'll keep watch as new estates come through. And if you have antique jewellery you're considering selling, we'd be honoured to take a look.</p>
+    <p class="reveal">Tell us what you're searching for and we'll write to you when it comes in. And if you have antique jewellery you're considering selling, we'd be honoured to take a look.</p>
+    <div class="reveal" data-wish data-wish-button="Keep watch for me"></div>
     <div class="btns reveal">
       <a class="btn solid" href="mailto:enquiries@heritageantiquejewels.com?subject=Collection%20enquiry">Email the house</a>
       <a class="btn" href="mailto:enquiries@heritageantiquejewels.com?subject=Selling%20antique%20jewellery">Sell to us</a>

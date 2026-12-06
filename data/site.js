@@ -8,7 +8,9 @@ window.SITE = {
   whatsapp:  "",   // international format, digits only, e.g. "85291234567"
   instagram: "",   // full link, e.g. "https://www.instagram.com/heritageantiquejewels"
   firstdibs: "",   // full link to your 1stDibs storefront
-  cities:    ""    // e.g. "London · Hong Kong · New York"
+  cities:    "",   // e.g. "London · Hong Kong · New York"
+  formKey:   ""    // Web3Forms access key: wish-list requests are then emailed to you directly.
+                  // Empty = the form opens a ready-written email to the address above instead.
 };
 
 /* Eras used for "Browse by era". The first value is the code you type
