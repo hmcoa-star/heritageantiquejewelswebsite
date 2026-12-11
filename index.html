@@ -81,6 +81,8 @@ nav.scrolled .nav-inner{padding:14px 40px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,9,.55) 0%,rgba(8,17,9,.05) 38%,rgba(8,17,9,.28) 62%,rgba(8,17,9,.92) 100%)}
 .hero-content{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 40px 9vh}
 .hero-content .eyebrow{display:block;margin-bottom:22px}
+.ts-line{text-decoration:none;width:max-content;border-bottom:1px solid transparent;transition:border-color .3s}
+.ts-line:hover{border-bottom-color:var(--gold)}
 .hero-content h1{font-size:clamp(46px,7.4vw,108px);letter-spacing:.06em;color:var(--ivory);max-width:12ch}
 .hero-content .lede{max-width:44ch;color:rgba(245,240,231,.8);font-size:17px;margin:26px 0 40px}
 .hero-actions{display:flex;gap:18px;flex-wrap:wrap}
@@ -289,7 +291,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
   <div class="hero-bg" aria-hidden="true"></div>
   <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="hero-content">
-    <span class="eyebrow reveal">Fine Antique &amp; Estate Jewellery</span>
+    <a class="eyebrow reveal ts-line" id="ts-line" href="times-square.html">On Times Square &middot; 16&ndash;18 December 2026</a>
     <h1 class="reveal-line"><span>Jewels with a past.</span></h1>
     <h1 class="reveal-line" style="transition-delay:.12s"><span>Yours for the future.</span></h1>
     <p class="lede reveal" style="transition-delay:.25s">One-of-a-kind pieces sourced from estates and private collections — authenticated, restored, and ready for their next hundred years.</p>
@@ -724,6 +726,11 @@ document.querySelectorAll('.shelf').forEach(shelf => {
 </script>
 <script src="data/site.js"></script><script src="data/pieces.js"></script><script src="assets/site.js"></script>
 <script>
+// Times Square line: switches to "As seen on" once the first screening has started (16 Dec 2026, 6:30 PM New York).
+(function(){
+  var el=document.getElementById('ts-line'); if(!el) return;
+  if(Date.now()>=Date.UTC(2026,11,16,23,30)) el.textContent='As seen on Times Square \u00b7 Christmas 2026';
+})();
 // Hero video: plays videos/hero.mp4 (or videos/hero-mobile.mp4 on phones) if the file exists; otherwise the photo stays.
 (function(){
   var v=document.querySelector('.hero-video'); if(!v) return;
