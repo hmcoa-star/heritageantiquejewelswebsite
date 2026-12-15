@@ -123,3 +123,4 @@ footer{background:var(--deep);color:rgba(245,240,231,.65);padding:60px 0 36px;fo
 .cta .wish input,.cta .wish textarea{border-color:rgba(26,26,23,.3)}
 .cta .wish .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 @media (max-width:700px){.wish-row{grid-template-columns:1fr}.wish .btn{width:100%}}
+.logo img{display:block;height:34px;width:auto;margin:0 auto}.foot .logo img,.foot-brand .logo img{margin:0;height:28px}@media (max-width:900px){.logo img{margin:0;height:26px}}
