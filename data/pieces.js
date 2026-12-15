@@ -37,7 +37,8 @@ window.PIECES = [
     "category": "brooches",
     "description": "French brooch modelled as a winged insect in flight. The body is set with two old-cut diamonds ending in a pear-shaped diamond at the tail; the upper wings are pavé-set with graduated old-cut diamonds in silver-topped gold, and the lower wings with unheated Burmese rubies. Approximately 8–10 carats of diamonds and 3 carats of rubies in total. 18k gold and silver, 6.2 × 4.3 cm. Presented in a heart-shaped fitted case.",
     "images": [
-      "images/catalogue/ruby-diamond-insect-brooch"
+      "images/catalogue/ruby-diamond-insect-brooch",
+      "images/catalogue/ruby-diamond-insect-brooch-worn"
     ],
     "thumb": "images/catalogue/ruby-diamond-insect-brooch-sm",
     "video": "",
@@ -53,7 +54,8 @@ window.PIECES = [
     "category": "bracelets",
     "description": "Silver bracelet modelled as a coiled dragon, set with turquoise and diamonds. 17th-century work.",
     "images": [
-      "images/catalogue/antique-dragon-bracelet"
+      "images/catalogue/antique-dragon-bracelet",
+      "images/catalogue/antique-dragon-bracelet-worn"
     ],
     "thumb": "images/catalogue/antique-dragon-bracelet-sm",
     "video": "",
@@ -69,7 +71,8 @@ window.PIECES = [
     "category": "brooches",
     "description": "18k yellow gold and platinum brooch centred on a 50ct cabochon-cut emerald. The wings and plumage are highlighted with old-cut diamonds. French work of the Art Deco period.",
     "images": [
-      "images/catalogue/art-deco-bird-of-paradise-emerald-brooch"
+      "images/catalogue/art-deco-bird-of-paradise-emerald-brooch",
+      "images/catalogue/art-deco-bird-of-paradise-emerald-brooch-worn"
     ],
     "thumb": "images/catalogue/art-deco-bird-of-paradise-emerald-brooch-sm",
     "video": "",
@@ -101,7 +104,8 @@ window.PIECES = [
     "category": "earrings",
     "description": "18kt white gold girandole earrings, fully articulated and set with tear-drop emeralds and small brilliant-cut diamonds.",
     "images": [
-      "images/catalogue/emerald-girandole-earrings"
+      "images/catalogue/emerald-girandole-earrings",
+      "images/catalogue/emerald-girandole-earrings-worn"
     ],
     "thumb": "images/catalogue/emerald-girandole-earrings-sm",
     "video": "",
