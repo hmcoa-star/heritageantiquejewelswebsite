@@ -30,6 +30,22 @@
    ===================================================================== */
 window.PIECES = [
   {
+    "id": "ruby-diamond-insect-brooch",
+    "name": "Ruby & Diamond Insect Brooch",
+    "circa": "19th century · French",
+    "era": "c19",
+    "category": "brooches",
+    "description": "French brooch modelled as a winged insect in flight. The body is set with two old-cut diamonds ending in a pear-shaped diamond at the tail; the upper wings are pavé-set with graduated old-cut diamonds in silver-topped gold, and the lower wings with unheated Burmese rubies. Approximately 8–10 carats of diamonds and 3 carats of rubies in total. 18k gold and silver, 6.2 × 4.3 cm. Presented in a heart-shaped fitted case.",
+    "images": [
+      "images/catalogue/ruby-diamond-insect-brooch"
+    ],
+    "thumb": "images/catalogue/ruby-diamond-insect-brooch-sm",
+    "video": "",
+    "price": "Price on request",
+    "buy": "",
+    "page": true
+  },
+  {
     "id": "antique-dragon-bracelet",
     "name": "Antique Dragon Bracelet",
     "circa": "17th century",
