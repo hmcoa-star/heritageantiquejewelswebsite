@@ -32,7 +32,7 @@ window.PIECES = [
   {
     "id": "ruby-diamond-insect-brooch",
     "name": "Ruby & Diamond Insect Brooch",
-    "circa": "19th century · French",
+    "circa": "c. 1850 · French",
     "era": "c19",
     "category": "brooches",
     "description": "French brooch modelled as a winged insect in flight. The body is set with two old-cut diamonds ending in a pear-shaped diamond at the tail; the upper wings are pavé-set with graduated old-cut diamonds in silver-topped gold, and the lower wings with unheated Burmese rubies. Approximately 8–10 carats of diamonds and 3 carats of rubies in total. 18k gold and silver, 6.2 × 4.3 cm. Presented in a heart-shaped fitted case.",
@@ -48,11 +48,11 @@ window.PIECES = [
   },
   {
     "id": "antique-dragon-bracelet",
-    "name": "Antique Dragon Bracelet",
-    "circa": "17th century",
-    "era": "early",
+    "name": "Victorian Serpent Bracelet",
+    "circa": "Victorian · c. 1840",
+    "era": "c19",
     "category": "bracelets",
-    "description": "Silver bracelet modelled as a coiled dragon, set with turquoise and diamonds. 17th-century work.",
+    "description": "Victorian bracelet modelled as a coiled serpent, the symbol of eternal love after Queen Victoria accepted a serpent engagement ring from Prince Albert. The body is paved in turquoise, each stone set close against the next so that it seems to ripple as it moves; the head is studded with diamonds and crowned by a single larger diamond. Turquoise and diamonds, circa 1840.",
     "images": [
       "images/catalogue/antique-dragon-bracelet",
       "images/catalogue/antique-dragon-bracelet-worn"
@@ -86,7 +86,7 @@ window.PIECES = [
     "circa": "",
     "era": null,
     "category": "brooches",
-    "description": "19.2kt yellow gold and enamel. The bird holds a natural pearl and is detachable, so it can be worn as a pendant or as a brooch.",
+    "description": "Yellow gold and enamel. The bird holds a natural pearl and is detachable, so it can be worn as a pendant or as a brooch.",
     "images": [
       "images/catalogue/enamel-bird-of-paradise-brooch"
     ],
@@ -99,10 +99,10 @@ window.PIECES = [
   {
     "id": "emerald-girandole-earrings",
     "name": "Emerald Girandole Earrings",
-    "circa": "",
-    "era": null,
+    "circa": "c. 1835 · Italian",
+    "era": "c19",
     "category": "earrings",
-    "description": "18kt white gold girandole earrings, fully articulated and set with tear-drop emeralds and small brilliant-cut diamonds.",
+    "description": "Italian girandole earrings, circa 1835, set with approximately 9 carats of Colombian emeralds, free of oil, and 10 carats of old mine diamonds in total, mounted in silver over gold. Each earring descends in three tiers, from an emerald cluster through a spray of diamond leaves to a pear-shaped diamond drop that moves with every turn of the head. The earrings are detachable and can be worn in several combinations.",
     "images": [
       "images/catalogue/emerald-girandole-earrings",
       "images/catalogue/emerald-girandole-earrings-worn"
@@ -148,10 +148,10 @@ window.PIECES = [
   {
     "id": "platinum-diamond-double-clip-15ct",
     "name": "Diamond Double Clip Brooch, 15ct",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "brooches",
-    "description": "Antique platinum double clip set with 15ct of high-quality diamonds. Portuguese work, 19th century.",
+    "description": "Antique platinum double clip set with 15ct of high-quality diamonds. 19th century.",
     "images": [
       "images/catalogue/platinum-diamond-double-clip-15ct"
     ],
@@ -164,10 +164,10 @@ window.PIECES = [
   {
     "id": "tremblant-flower-bouquet-brooch",
     "name": "“Tremblant” Flower Bouquet Brooch",
-    "circa": "Early 1900s · Portuguese",
+    "circa": "Early 1900s",
     "era": "belle-epoque",
     "category": "brooches",
-    "description": "White gold and silver tremblant brooch set with antique-cut, 8/8-cut and rose-cut diamonds. Portuguese work, early 1900s.",
+    "description": "White gold and silver tremblant brooch set with antique-cut, 8/8-cut and rose-cut diamonds. Early 1900s.",
     "images": [
       "images/catalogue/tremblant-flower-bouquet-brooch"
     ],
@@ -212,10 +212,10 @@ window.PIECES = [
   {
     "id": "aquamarine-pendant-20ct",
     "name": "Aquamarine Pendant, 20ct",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "necklaces",
-    "description": "19.2kt gold and silver pendant set with a 20ct translucent aquamarine of good colour intensity. Portuguese work, 19th century.",
+    "description": "Gold and silver pendant set with a 20ct translucent aquamarine of good colour intensity. 19th century.",
     "images": [
       "images/catalogue/aquamarine-pendant-20ct"
     ],
@@ -228,10 +228,10 @@ window.PIECES = [
   {
     "id": "antique-platinum-diamond-earrings",
     "name": "Antique Diamond Earrings",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "earrings",
-    "description": "Antique platinum and diamond earrings. Portuguese work, 19th century.",
+    "description": "Antique platinum and diamond earrings. 19th century.",
     "images": [
       "images/catalogue/antique-platinum-diamond-earrings"
     ],
@@ -244,10 +244,10 @@ window.PIECES = [
   {
     "id": "antique-ruby-diamond-brooch",
     "name": "Antique Ruby & Diamond Brooch",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "brooches",
-    "description": "Antique brooch set in platinum with diamonds and rubies of strong intensity. Portuguese work, 19th century.",
+    "description": "Antique brooch set in platinum with diamonds and rubies of strong intensity. 19th century.",
     "images": [
       "images/catalogue/antique-ruby-diamond-brooch"
     ],
@@ -276,10 +276,10 @@ window.PIECES = [
   {
     "id": "antique-chrysoberyl-earrings",
     "name": "Antique Chrysoberyl Earrings",
-    "circa": "16th – 17th century · Portuguese",
+    "circa": "16th – 17th century",
     "era": "early",
     "category": "earrings",
-    "description": "Antique chrysoberyl earrings in silver. Portuguese work, 16th–17th century.",
+    "description": "Antique chrysoberyl earrings in silver. 16th–17th century.",
     "images": [
       "images/catalogue/antique-chrysoberyl-earrings"
     ],
@@ -292,10 +292,10 @@ window.PIECES = [
   {
     "id": "old-mine-cut-diamond-earrings-4ct",
     "name": "Old Mine-Cut Diamond Earrings, 4ct",
-    "circa": "Late 19th century · Portuguese",
+    "circa": "Late 19th century",
     "era": "c19",
     "category": "earrings",
-    "description": "Antique 18k yellow gold earrings with 4ct of old mine-cut diamonds. Portuguese work, late 19th century.",
+    "description": "Antique 18k yellow gold earrings with 4ct of old mine-cut diamonds. Late 19th century.",
     "images": [
       "images/catalogue/old-mine-cut-diamond-earrings-4ct"
     ],
@@ -356,10 +356,10 @@ window.PIECES = [
   {
     "id": "gold-ruby-diamond-earrings",
     "name": "Gold, Ruby & Diamond Earrings",
-    "circa": "Late 19th century · Portuguese",
+    "circa": "Late 19th century",
     "era": "c19",
     "category": "earrings",
-    "description": "Antique 19.2kt yellow gold earrings with 5ct of diamonds and rubies of strong intensity. Portuguese work, late 19th century.",
+    "description": "Antique yellow gold earrings with 5ct of diamonds and rubies of strong intensity. Late 19th century.",
     "images": [
       "images/catalogue/gold-ruby-diamond-earrings"
     ],
@@ -372,10 +372,10 @@ window.PIECES = [
   {
     "id": "art-deco-pearl-choker",
     "name": "Art Deco Pearl Choker",
-    "circa": "Art Deco period · Portuguese",
+    "circa": "Art Deco period",
     "era": "art-deco",
     "category": "necklaces",
-    "description": "Cultured pearl choker with a large centre diamond, rubies and emeralds. Portuguese work of the Art Deco period.",
+    "description": "Cultured pearl choker with a large centre diamond, rubies and emeralds. Art Deco period.",
     "images": [
       "images/catalogue/art-deco-pearl-choker"
     ],
@@ -404,10 +404,10 @@ window.PIECES = [
   {
     "id": "antique-diamond-earrings-5ct",
     "name": "Antique Diamond Earrings, 5ct",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "earrings",
-    "description": "Antique 19.2kt yellow gold and silver earrings with 5ct of old European-cut diamonds. Portuguese work, 19th century.",
+    "description": "Antique yellow gold and silver earrings with 5ct of old European-cut diamonds. 19th century.",
     "images": [
       "images/catalogue/antique-diamond-earrings-5ct"
     ],
@@ -420,10 +420,10 @@ window.PIECES = [
   {
     "id": "angel-wings-diamond-necklace",
     "name": "Angel Wings Diamond Necklace",
-    "circa": "1950s · Portuguese",
+    "circa": "1950s",
     "era": "mid-century",
     "category": "necklaces",
-    "description": "19.2kt white gold chain of applied articulated elements on an angel-wings theme, with three central drops set with brilliant-cut diamonds (ca. 4.50ct). Portuguese work, circa 1950s.",
+    "description": "White gold chain of applied articulated elements on an angel-wings theme, with three central drops set with brilliant-cut diamonds (ca. 4.50ct). Circa 1950s.",
     "images": [
       "images/catalogue/angel-wings-diamond-necklace"
     ],
@@ -436,10 +436,10 @@ window.PIECES = [
   {
     "id": "van-cleef-arpels-sapphire-ring",
     "name": "Van Cleef & Arpels Sapphire Ring",
-    "circa": "Signed Van Cleef & Arpels",
+    "circa": "1960 · Signed Van Cleef & Arpels",
     "era": "signed",
     "category": "rings",
-    "description": "18k yellow gold ring centred by a 10ct sugarloaf unheated Ceylon sapphire of strong intensity, within an entourage of old-cut diamonds.",
+    "description": "18k yellow gold ring centred by a 10ct sugarloaf unheated Ceylon sapphire of strong intensity, rising from tiers of pear-shaped and round brilliant-cut diamonds in gold settings. Signed Van Cleef & Arpels, 1960, and accompanied by a certificate of authenticity from the Van Cleef & Arpels Heritage department, Place Vendôme, Paris.",
     "images": [
       "images/catalogue/van-cleef-arpels-sapphire-ring"
     ],
@@ -628,10 +628,10 @@ window.PIECES = [
   {
     "id": "white-gold-diamond-bracelet-1900",
     "name": "Diamond Bracelet",
-    "circa": "c. 1900 · Portuguese",
+    "circa": "c. 1900",
     "era": "belle-epoque",
     "category": "bracelets",
-    "description": "19.2kt white gold and diamond bracelet. Portuguese work, circa 1900.",
+    "description": "White gold and diamond bracelet. Circa 1900.",
     "images": [
       "images/catalogue/white-gold-diamond-bracelet-1900"
     ],
@@ -644,30 +644,14 @@ window.PIECES = [
   {
     "id": "art-deco-buckle-bracelet",
     "name": "Art Deco Buckle Bracelet",
-    "circa": "c. 1920 · Portuguese",
+    "circa": "c. 1920",
     "era": "art-deco",
     "category": "bracelets",
-    "description": "Antique bracelet in 19.2kt gold with synthetic rubies and diamonds. Portuguese work of the Art Deco period, circa 1920.",
+    "description": "Antique bracelet in gold with synthetic rubies and diamonds. Art Deco period, circa 1920.",
     "images": [
       "images/catalogue/art-deco-buckle-bracelet"
     ],
     "thumb": "images/catalogue/art-deco-buckle-bracelet-sm",
-    "video": "",
-    "price": "Price on request",
-    "buy": "",
-    "page": true
-  },
-  {
-    "id": "antique-gold-reliquary-pendant",
-    "name": "Antique Reliquary Pendant",
-    "circa": "17th century · Portuguese",
-    "era": "early",
-    "category": "necklaces",
-    "description": "Antique reliquary in 19.2kt yellow gold and rose-cut diamonds, with a portrait or holy-stone holder in the back. Handcrafted Portuguese work, 17th century.",
-    "images": [
-      "images/catalogue/antique-gold-reliquary-pendant"
-    ],
-    "thumb": "images/catalogue/antique-gold-reliquary-pendant-sm",
     "video": "",
     "price": "Price on request",
     "buy": "",
@@ -679,7 +663,7 @@ window.PIECES = [
     "circa": "",
     "era": null,
     "category": "brooches",
-    "description": "Flower brooch crafted in 19.2kt yellow gold and silver, with enamel and diamonds.",
+    "description": "Flower brooch crafted in yellow gold and silver, with enamel and diamonds.",
     "images": [
       "images/catalogue/enamel-flower-brooch"
     ],
@@ -708,10 +692,10 @@ window.PIECES = [
   {
     "id": "handmade-gold-bracelet-1900",
     "name": "Handmade Gold Bracelet",
-    "circa": "c. 1900 · Portuguese",
+    "circa": "c. 1900",
     "era": "belle-epoque",
     "category": "bracelets",
-    "description": "Antique bracelet fully handmade in 19.2kt yellow gold. Portuguese work, circa 1900.",
+    "description": "Antique bracelet fully handmade in yellow gold. Circa 1900.",
     "images": [
       "images/catalogue/handmade-gold-bracelet-1900"
     ],
@@ -724,10 +708,10 @@ window.PIECES = [
   {
     "id": "antique-brooch-brown-diamonds-natural-pearl",
     "name": "Antique Brooch with Brown Diamonds & Natural Pearl",
-    "circa": "18th – 19th century · Portuguese",
+    "circa": "18th – 19th century",
     "era": "early",
     "category": "brooches",
-    "description": "Antique brooch in 19.2kt gold and silver with diamonds, rubies, 5ct of brown diamonds and a natural pearl. Portuguese work, 18th–19th century.",
+    "description": "Antique brooch in gold and silver with diamonds, rubies, 5ct of brown diamonds and a natural pearl. 18th–19th century.",
     "images": [
       "images/catalogue/antique-brooch-brown-diamonds-natural-pearl"
     ],
@@ -756,10 +740,10 @@ window.PIECES = [
   {
     "id": "filigree-citrine-turquoise-bracelet",
     "name": "Filigree Bracelet with Citrines & Turquoise",
-    "circa": "c. 1900 · Portuguese",
+    "circa": "c. 1900",
     "era": "belle-epoque",
     "category": "bracelets",
-    "description": "Antique 19.2kt yellow gold filigree bracelet with citrines and turquoise. Portuguese work, circa 1900.",
+    "description": "Antique yellow gold filigree bracelet with citrines and turquoise. Circa 1900.",
     "images": [
       "images/catalogue/filigree-citrine-turquoise-bracelet"
     ],
@@ -772,10 +756,10 @@ window.PIECES = [
   {
     "id": "antique-platinum-diamond-bracelet-5ct",
     "name": "Antique Diamond Bracelet, 5ct",
-    "circa": "19th century · Portuguese",
+    "circa": "19th century",
     "era": "c19",
     "category": "bracelets",
-    "description": "Antique platinum bracelet with 5ct of diamonds. Portuguese work, 19th century.",
+    "description": "Antique platinum bracelet with 5ct of diamonds. 19th century.",
     "images": [
       "images/catalogue/antique-platinum-diamond-bracelet-5ct"
     ],
