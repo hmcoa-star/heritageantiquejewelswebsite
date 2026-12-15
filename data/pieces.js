@@ -66,10 +66,10 @@ window.PIECES = [
   {
     "id": "art-deco-bird-of-paradise-emerald-brooch",
     "name": "Bird of Paradise Brooch with 53ct Emerald",
-    "circa": "Art Deco period · French",
+    "circa": "Late Art Deco · c. 1940 · French",
     "era": "art-deco",
     "category": "brooches",
-    "description": "18k yellow gold and platinum brooch centred on a 53ct cabochon-cut emerald. The wings and plumage are highlighted with old-cut diamonds. French work of the Art Deco period.",
+    "description": "18k yellow gold and platinum brooch centred on a 53ct cabochon-cut emerald. The wings and plumage are highlighted with old-cut diamonds. French work of the late Art Deco period, circa 1940.",
     "images": [
       "images/catalogue/art-deco-bird-of-paradise-emerald-brooch",
       "images/catalogue/art-deco-bird-of-paradise-emerald-brooch-worn"
