@@ -216,6 +216,11 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
 /* ---------- hero video ---------- */
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;z-index:1}
 .hero-video.on{opacity:1}
+.hero::after,.hero-content,.scroll-cue{transition:opacity 1.2s ease}
+.hero.intro::after,.hero.intro .hero-content,.hero.intro .scroll-cue{opacity:0;pointer-events:none}
+.film-skip{position:absolute;right:28px;bottom:28px;z-index:4;background:rgba(8,17,9,.55);color:var(--ivory);border:1px solid rgba(245,240,231,.35);font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
+.film-skip:hover{border-color:var(--ivory)}
+@media (max-width:700px){.film-skip{top:72px;bottom:auto;right:16px}}
 .hero::after{z-index:1}
 .hero-content,.scroll-cue{z-index:3}
 /* ---------- eras ---------- */
@@ -287,7 +292,8 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
-  <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="hero-video" muted playsinline preload="none" aria-hidden="true"></video>
+  <button class="film-skip" type="button" hidden>Skip film</button>
   <div class="hero-content">
     <a class="eyebrow reveal ts-line" id="ts-line" href="times-square.html">On Times Square &middot; 16&ndash;18 December 2026</a>
     <h1 class="reveal-line"><span>Jewels with a past.</span></h1>
@@ -565,7 +571,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
     <div class="story-copy">
       <span class="eyebrow reveal">The House</span>
       <h2 class="reveal">Every jewel arrives with a history</h2>
-      <p class="reveal story-p">Our story starts more than twenty years ago, with rough diamonds in Africa and Brazil, where we learned to spot the extraordinary sitting quietly in the ordinary. Somewhere along the way we realised: a diamond, however beautiful, can always be cut again. An antique jewel cannot. Each is the only one of its kind, made by someone who gave weeks or months of their life to it, chasing perfection by hand. When it&rsquo;s gone, it&rsquo;s gone forever.</p>
+      <p class="reveal story-p">Our story starts more than twenty years ago, in the diamond trade, where we learned to spot the extraordinary sitting quietly in the ordinary. Somewhere along the way we realised: a diamond, however beautiful, can always be cut again. An antique jewel cannot. Each is the only one of its kind, made by someone who gave weeks or months of their life to it, chasing perfection by hand. When it&rsquo;s gone, it&rsquo;s gone forever.</p>
       <p class="reveal story-p">Maybe we were always going to end up here. Our founder always loved history, and an antique jewel is the best history lesson there is: one you can hold in your hand. Behind every piece there was a life. A ring someone said yes to. A brooch pinned on for every important day of a woman&rsquo;s life. Somebody made these things one at a time, and somebody loved them enough to keep them safe for a hundred years or more.</p>
       <p class="reveal story-p">For years we sold only to the trade. We loved the work, but we rarely met the people who would wear the pieces. Now we sell directly to you: the person who will open the box and feel that small jolt in the chest, the same one we felt when we first held it. We only buy what we&rsquo;d keep.</p>
       <p class="reveal story-p">These jewels have outlived everyone who ever wore them, and they will outlive us too. Our part is short: to find them, care for them, and choose who they go to next. Someone who will love them as much as we did, and become part of their story.</p>
@@ -726,15 +732,22 @@ document.querySelectorAll('.shelf').forEach(shelf => {
   var el=document.getElementById('ts-line'); if(!el) return;
   if(Date.now()>=Date.UTC(2026,11,16,23,30)) el.textContent='As seen on Times Square \u00b7 Christmas 2026';
 })();
-// Hero video: plays videos/hero.mp4 (or videos/hero-mobile.mp4 on phones) if the file exists; otherwise the photo stays.
+// Hero film: when the home page opens, the Times Square film plays once, full screen and without text
+// (videos/hero.mp4 on computers, videos/hero-mobile.mp4 on phones). When it ends, or the visitor
+// presses "Skip film" or scrolls, it fades out and the photo with the headline appears.
 (function(){
   var v=document.querySelector('.hero-video'); if(!v) return;
+  var hero=document.querySelector('.hero'), skip=document.querySelector('.film-skip');
   var c=navigator.connection||{};
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData) return;
   var list=window.innerWidth<700?['videos/hero-mobile.mp4','videos/hero.mp4']:['videos/hero.mp4'];
-  var i=0;
+  var i=0, done=false;
   function tryNext(){ if(i>=list.length) return; v.src=list[i++]; v.load(); v.play().catch(function(){}); }
-  v.addEventListener('playing',function(){ v.classList.add('on'); });
+  function finish(){ if(done) return; done=true; hero.classList.remove('intro'); v.classList.remove('on'); if(skip) skip.hidden=true; setTimeout(function(){ v.pause(); },1400); }
+  v.addEventListener('playing',function(){ if(done) return; v.classList.add('on'); hero.classList.add('intro'); if(skip) skip.hidden=false; });
+  v.addEventListener('ended',finish);
+  if(skip) skip.addEventListener('click',finish);
+  window.addEventListener('scroll',function(){ if(window.scrollY>40) finish(); },{passive:true});
   v.addEventListener('error',tryNext,true);
   tryNext();
 })();
