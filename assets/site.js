@@ -249,7 +249,7 @@
     var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: key, subject: subject, from_name: 'Heritage website: ' + ({ contact: 'Write to Us', selling: 'Sell to Us', join: 'New arrivals list' }[kind] || 'form'), name: fromName || fromEmail, email: fromEmail, replyto: fromEmail, message: text })
+      body: JSON.stringify({ access_key: key, subject: subject, from_name: 'Heritage website: ' + ({ contact: 'Write to Us', selling: 'Sell to Us', join: 'Private Previews' }[kind] || 'form'), name: fromName || fromEmail, email: fromEmail, replyto: fromEmail, message: text })
     }).then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.success) done(okText); else byEmail(); })
       .catch(byEmail);
@@ -327,13 +327,22 @@
         'Thank you, ' + name.split(' ')[0] + '. Your message has reached us and we will reply shortly.');
     });
   }
-  // <form data-join>: one email field for the new-arrivals list
+  // <div data-join>: Private Previews. The visitor picks the jewels and periods they collect,
+  // so each preview can go only to the people who want that kind of piece.
+  function chips(name, list) {
+    return list.map(function (x) {
+      return '<label class="chip"><input type="checkbox" name="' + name + '" value="' + esc(x.name) + '"><span>' + esc(x.name) + '</span></label>';
+    }).join('');
+  }
   function joinForm() {
     return '<form class="wish join-form" novalidate>' +
+      '<fieldset><legend>I collect</legend><div class="chips">' + chips('kind', CATS) + '</div></fieldset>' +
+      '<fieldset><legend>From these periods</legend><div class="chips">' + chips('period', ERAS) + '</div></fieldset>' +
       '<label>Your email<input type="email" name="email" required autocomplete="email"></label>' +
       '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button class="btn" type="submit">Join the list</button>' +
-      '<p class="wish-msg" role="status" hidden></p></form>';
+      '<button class="btn" type="submit">Request Private Previews</button>' +
+      '<p class="wish-msg" role="status" hidden></p>' +
+      '<p class="wish-small">Choose as many as you like, or none to see everything. We write only when a piece matches.</p></form>';
   }
   function wireJoin(form) {
     form.addEventListener('submit', function (ev) {
@@ -342,8 +351,14 @@
       if (f.botcheck.checked) return;
       var email = f.email.value.trim();
       if (badEmail(email)) { f.email.focus(); msgEl.textContent = 'Please enter a valid email address.'; msgEl.hidden = false; return; }
-      sendForm('join', form, 'New arrivals list: ' + email, 'Please add this address to the new arrivals list.\nEmail: ' + email + '\nPage: ' + location.href,
-        email, email, 'Hello,\n\nPlease add me to the new arrivals list.\n', 'Thank you. You are on the list.');
+      function picked(n) { return Array.prototype.filter.call(form.querySelectorAll('input[name=' + n + ']'), function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+      var kinds = picked('kind'), periods = picked('period');
+      var kindTxt = kinds.length ? kinds.join(', ') : 'All jewels', periodTxt = periods.length ? periods.join(', ') : 'All periods';
+      sendForm('join', form, 'Private previews: ' + kindTxt + ' / ' + periodTxt + ' (' + email + ')',
+        'Please send private previews to this collector.\nEmail: ' + email + '\nCollects: ' + kindTxt + '\nPeriods: ' + periodTxt + '\nPage: ' + location.href,
+        email, email,
+        'Hello,\n\nPlease send me private previews of new pieces.\nI collect: ' + kindTxt + '\nPeriods: ' + periodTxt + '\n',
+        'Thank you. We will show you new pieces that match, before they appear on the website.');
     });
   }
   function contactSlots() {
