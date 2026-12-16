@@ -13,7 +13,7 @@ window.SITE = {
                   // Empty everywhere = the forms open a ready-written email to the address above instead.
   formKeys: {       // one Web3Forms key per form, so each arrives as its own form in Web3Forms
     contact: "61d3d79f-c03f-449e-af6e-c8c18d9a51f2",    // Write to Us (a piece in the collection / something else)
-    selling: "",    // Sell to Us
+    selling: "7ae51e1d-1620-4c6c-aad8-03068134081f",    // Sell to Us
     wish:    "",    // Keep watch for me
     join:    ""     // new arrivals list in the footer
   },
