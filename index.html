@@ -216,6 +216,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
 /* ---------- hero video ---------- */
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;z-index:1}
 .hero-video.on{opacity:1}
+.hero-video.wide{object-fit:contain;background:#050505}
 .hero::after,.hero-content,.scroll-cue{transition:opacity 1.2s ease}
 .hero.intro::after,.hero.intro .hero-content,.hero.intro .scroll-cue{opacity:0;pointer-events:none}
 .film-skip{position:absolute;right:28px;bottom:28px;z-index:4;background:rgba(8,17,9,.55);color:var(--ivory);border:1px solid rgba(245,240,231,.35);font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
@@ -742,7 +743,7 @@ document.querySelectorAll('.shelf').forEach(shelf => {
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData) return;
   var list=window.innerWidth<700?['videos/hero-mobile.mp4','videos/hero.mp4']:['videos/hero.mp4'];
   var i=0, done=false;
-  function tryNext(){ if(i>=list.length) return; v.src=list[i++]; v.load(); v.play().catch(function(){}); }
+  function tryNext(){ if(i>=list.length) return; v.src=list[i++]; v.classList.toggle('wide',/\/hero\.mp4$/.test(v.src)); v.load(); v.play().catch(function(){}); }
   function finish(){ if(done) return; done=true; hero.classList.remove('intro'); v.classList.remove('on'); if(skip) skip.hidden=true; setTimeout(function(){ v.pause(); },1400); }
   v.addEventListener('playing',function(){ if(done) return; v.classList.add('on'); hero.classList.add('intro'); if(skip) skip.hidden=false; });
   v.addEventListener('ended',finish);
