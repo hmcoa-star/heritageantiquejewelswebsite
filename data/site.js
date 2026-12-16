@@ -9,8 +9,14 @@ window.SITE = {
   instagram: "",   // full link, e.g. "https://www.instagram.com/heritageantiquejewels"
   firstdibs: "",   // full link to your 1stDibs storefront
   cities:    "",   // e.g. "London · Hong Kong · New York"
-  formKey:   "",   // Web3Forms access key: every form on the site is then emailed to you directly.
-                  // Empty = the forms open a ready-written email to the address above instead.
+  formKey:   "",   // Web3Forms access key used by any form below that has no key of its own.
+                  // Empty everywhere = the forms open a ready-written email to the address above instead.
+  formKeys: {       // one Web3Forms key per form, so each arrives as its own form in Web3Forms
+    contact: "",    // Write to Us (a piece in the collection / something else)
+    selling: "",    // Sell to Us
+    wish:    "",    // Keep watch for me
+    join:    ""     // new arrivals list in the footer
+  },
   formFiles: false // true once your Web3Forms plan accepts file attachments: "Sell to us" photos then
                   // arrive with the message. false = visitors with photos are asked to attach them by email.
 };
