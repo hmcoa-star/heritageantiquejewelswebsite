@@ -170,11 +170,12 @@
           '&body=' + encodeURIComponent('Hello,\n\nPlease let me know when a piece like this arrives:\n\n' + looking + (name ? '\n\n' + name : '') + '\n');
         done('Your email app has opened with your request. Press Send and we will be in touch when a piece like this comes in.');
       }
-      if (!S.formKey || !window.fetch) return byEmail();
+      var key = keyFor('wish');
+      if (!key || !window.fetch) return byEmail();
       form.querySelector('button').disabled = true;
       fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: S.formKey, subject: subject, from_name: 'Heritage website wish list', name: name || email, email: email, message: text })
+        body: JSON.stringify({ access_key: key, subject: subject, from_name: 'Heritage website: Keep watch for me', name: name || email, email: email, message: text })
       }).then(function (r) { return r.json(); })
         .then(function (d) { if (d && d.success) done('Thank you. We will write to you when a piece like this comes in.'); else byEmail(); })
         .catch(byEmail);
@@ -233,7 +234,8 @@
   /* ---------- Contact and mailing-list forms ----------
      Sent straight from the page through Web3Forms when SITE.formKey is set.
      Without a key they fall back to a ready-written email, so nothing is ever lost. */
-  function sendForm(form, subject, text, fromEmail, fromName, fallbackBody, okText) {
+  function sendForm(kind, form, subject, text, fromEmail, fromName, fallbackBody, okText) {
+    var key = keyFor(kind);
     var msgEl = form.querySelector('.wish-msg');
     function done(t) {
       form.querySelectorAll('label, .wish-row, button, .wish-small').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
@@ -243,15 +245,17 @@
       location.href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(fallbackBody);
       done('Your email app has opened with your message. Press Send and we will reply shortly.');
     }
-    if (!S.formKey || !window.fetch) return byEmail();
+    if (!key || !window.fetch) return byEmail();
     var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: S.formKey, subject: subject, from_name: 'Heritage website', name: fromName || fromEmail, email: fromEmail, replyto: fromEmail, message: text })
+      body: JSON.stringify({ access_key: key, subject: subject, from_name: 'Heritage website: ' + ({ contact: 'Write to Us', selling: 'Sell to Us', join: 'New arrivals list' }[kind] || 'form'), name: fromName || fromEmail, email: fromEmail, replyto: fromEmail, message: text })
     }).then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.success) done(okText); else byEmail(); })
       .catch(byEmail);
   }
+  // Each form can have its own Web3Forms key (SITE.formKeys); any form without one uses SITE.formKey.
+  function keyFor(kind) { var k = S.formKeys || {}; return k[kind] || S.formKey || ''; }
   function badEmail(v) { return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
   // <div data-contact></div>: name, email, phone, topic and message
@@ -293,7 +297,8 @@
         (files.length ? '\n\nPhotos attached: ' + files.length : '') + '\n\nPage: ' + location.href;
       // Photos go with the message only when the form service accepts files (SITE.formFiles: true).
       // Otherwise the visitor's email app opens so they can attach the photos themselves.
-      if (files.length && !(S.formKey && S.formFiles && window.FormData)) {
+      var kind = /Selling/.test(topic) ? 'selling' : 'contact';
+      if (files.length && !(keyFor('selling') && S.formFiles && window.FormData)) {
         location.href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent(topic + ' from ' + name) +
           '&body=' + encodeURIComponent('Hello,\n\n' + message + '\n\n' + name + (phone ? '\n' + phone : '') + '\n\n[Please attach your photos to this email]\n');
         form.querySelectorAll('label, .wish-row, button, .wish-small').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
@@ -302,7 +307,7 @@
       }
       if (files.length) {
         var fd = new FormData();
-        fd.append('access_key', S.formKey); fd.append('subject', topic + ' from ' + name); fd.append('from_name', 'Heritage website');
+        fd.append('access_key', keyFor('selling')); fd.append('subject', topic + ' from ' + name); fd.append('from_name', 'Heritage website: Sell to Us');
         fd.append('name', name); fd.append('email', email); fd.append('replyto', email); fd.append('message', text);
         files.forEach(function (x) { fd.append('attachment', x, x.name); });
         var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
@@ -317,7 +322,7 @@
           .catch(function () { b.disabled = false; b.textContent = 'Send Enquiry'; msgEl.textContent = 'The photos could not be sent. Please try again, or write to ' + (S.email || 'us') + ' and attach them.'; msgEl.hidden = false; });
         return;
       }
-      sendForm(form, topic + ' from ' + name, text, email, name,
+      sendForm(kind, form, topic + ' from ' + name, text, email, name,
         'Hello,\n\n' + message + '\n\n' + name + (phone ? '\n' + phone : '') + '\n',
         'Thank you, ' + name.split(' ')[0] + '. Your message has reached us and we will reply shortly.');
     });
@@ -337,7 +342,7 @@
       if (f.botcheck.checked) return;
       var email = f.email.value.trim();
       if (badEmail(email)) { f.email.focus(); msgEl.textContent = 'Please enter a valid email address.'; msgEl.hidden = false; return; }
-      sendForm(form, 'New arrivals list: ' + email, 'Please add this address to the new arrivals list.\nEmail: ' + email + '\nPage: ' + location.href,
+      sendForm('join', form, 'New arrivals list: ' + email, 'Please add this address to the new arrivals list.\nEmail: ' + email + '\nPage: ' + location.href,
         email, email, 'Hello,\n\nPlease add me to the new arrivals list.\n', 'Thank you. You are on the list.');
     });
   }

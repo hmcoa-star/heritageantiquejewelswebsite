@@ -230,7 +230,11 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
 .hero.intro::after,.hero.intro .hero-content,.hero.intro .scroll-cue{opacity:0;pointer-events:none}
 .film-skip{position:absolute;right:28px;bottom:28px;z-index:4;background:rgba(8,17,9,.55);color:var(--ivory);border:1px solid rgba(245,240,231,.35);font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
 .film-skip:hover{border-color:var(--ivory)}
-@media (max-width:700px){.film-skip{top:72px;bottom:auto;right:16px}}
+.hero.prefilm .hero-bg{opacity:0}
+.hero-bg{transition:opacity 1.2s ease}
+.film-caption{position:absolute;left:40px;bottom:30px;z-index:4;margin:0;color:var(--gold);font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity 1s ease}
+.hero.intro .film-caption{opacity:1}
+@media (max-width:700px){.film-skip{top:72px;bottom:auto;right:16px}.film-caption{left:16px;right:150px;top:80px;bottom:auto;font-size:10px;letter-spacing:.2em;line-height:1.6}}
 .hero::after{z-index:1}
 .hero-content,.scroll-cue{z-index:3}
 /* ---------- eras ---------- */
@@ -303,6 +307,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
   <video class="hero-video" muted playsinline preload="none" aria-hidden="true"></video>
+  <p class="film-caption" id="film-caption" hidden>On Times Square &middot; 16&ndash;18 December 2026</p>
   <button class="film-skip" type="button" hidden>Skip film</button>
   <div class="hero-content">
     <a class="eyebrow reveal ts-line" id="ts-line" href="times-square.html">On Times Square &middot; 16&ndash;18 December 2026</a>
@@ -741,7 +746,8 @@ document.querySelectorAll('.shelf').forEach(shelf => {
 // Times Square line: switches to "As seen on" once the first screening has started (16 Dec 2026, 6:30 PM New York).
 (function(){
   var el=document.getElementById('ts-line'); if(!el) return;
-  if(Date.now()>=Date.UTC(2026,11,16,23,30)) el.textContent='As seen on Times Square \u00b7 Christmas 2026';
+  var cap=document.getElementById('film-caption');
+  if(Date.now()>=Date.UTC(2026,11,16,23,30)){ el.textContent='As seen on Times Square \u00b7 December 2026'; if(cap) cap.textContent='As seen on Times Square \u00b7 December 2026'; }
 })();
 // Hero film: when the home page opens, the Times Square film plays once, full screen and without text
 // (videos/hero.mp4 on computers, videos/hero-mobile.mp4 on phones). When it ends, or the visitor
@@ -752,10 +758,14 @@ document.querySelectorAll('.shelf').forEach(shelf => {
   var c=navigator.connection||{};
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData) return;
   var list=window.innerWidth<700?['videos/hero-mobile.mp4','videos/hero.mp4']:['videos/hero.mp4'];
-  var i=0, done=false;
-  function tryNext(){ if(i>=list.length) return; v.src=list[i++]; v.classList.toggle('wide',/\/hero\.mp4$/.test(v.src)); v.load(); v.play().catch(function(){}); }
-  function finish(){ if(done) return; done=true; hero.classList.remove('intro'); v.classList.remove('on'); if(skip) skip.hidden=true; setTimeout(function(){ v.pause(); },1400); }
-  v.addEventListener('playing',function(){ if(done) return; v.classList.add('on'); hero.classList.add('intro'); if(skip) skip.hidden=false; });
+  var i=0, done=false, cap=document.getElementById('film-caption');
+  // Keep the photo hidden until we know whether the film plays, so it never flashes up first.
+  hero.classList.add('prefilm','intro'); v.classList.add('on'); if(cap) cap.hidden=false;
+  v.poster=list[0].replace('.mp4','-poster.jpg');
+  var giveUp=setTimeout(function(){ if(v.paused||v.readyState<3) finish(); },6000);
+  function tryNext(){ if(i>=list.length) return finish(); v.poster=list[i].replace('.mp4','-poster.jpg'); v.src=list[i++]; v.classList.add('wide'); v.load(); v.play().catch(function(){}); }
+  function finish(){ if(done) return; done=true; clearTimeout(giveUp); hero.classList.remove('intro','prefilm'); v.classList.remove('on'); if(skip) skip.hidden=true; setTimeout(function(){ v.pause(); },1400); }
+  v.addEventListener('playing',function(){ if(done) return; clearTimeout(giveUp); v.classList.add('on'); hero.classList.add('intro'); if(skip) skip.hidden=false; });
   v.addEventListener('ended',finish);
   if(skip) skip.addEventListener('click',finish);
   window.addEventListener('scroll',function(){ if(window.scrollY>40) finish(); },{passive:true});
