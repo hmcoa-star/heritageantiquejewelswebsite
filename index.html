@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Heritage Antique Jewels", "alternateName": "Heritage Antique Jewels", "url": "https://heritageantiquejewels.com/"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Heritage Antique Jewels", "url": "https://heritageantiquejewels.com/", "email": "enquiries@heritageantiquejewels.com", "description": "Dealer in antique, estate and signed jewellery."}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap"></noscript>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.png">
 <style>
 :root{
@@ -78,6 +78,7 @@ nav.scrolled .nav-inner{padding:14px 40px}
 .hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
 .hero-bg{position:absolute;inset:-6%;background:url('images/hero-velvet-study.jpg') 62% 34%/cover no-repeat;background-image:image-set(url('images/hero-velvet-study.avif') type('image/avif'),url('images/hero-velvet-study.jpg') type('image/jpeg'));animation:kenburns 26s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero.intro .hero-bg,.hero.away .hero-bg{animation-play-state:paused}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,9,.55) 0%,rgba(8,17,9,.05) 38%,rgba(8,17,9,.28) 62%,rgba(8,17,9,.92) 100%)}
 .hero-content{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 40px 9vh}
 .hero-content .eyebrow{display:block;margin-bottom:22px}
@@ -309,7 +310,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
     <h1 class="reveal-line" style="transition-delay:.12s"><span>Yours for the future.</span></h1>
     <p class="lede reveal" style="transition-delay:.25s">One-of-a-kind pieces sourced from estates and private collections — authenticated, restored, and ready for their next hundred years.</p>
     <div class="hero-actions reveal" style="transition-delay:.35s">
-      <a class="btn solid" href="#ch-necklaces">Enter the collection</a>
+      <a class="btn solid" href="collection.html">Enter the collection</a>
       <a class="btn" href="#story">The house</a>
     </div>
   </div>
@@ -760,6 +761,11 @@ document.querySelectorAll('.shelf').forEach(shelf => {
   window.addEventListener('scroll',function(){ if(window.scrollY>40) finish(); },{passive:true});
   v.addEventListener('error',tryNext,true);
   tryNext();
+})();
+// Pause the slow zoom on the hero photo while it is off screen, to keep scrolling smooth.
+(function(){
+  var hero=document.querySelector('.hero'); if(!hero||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ hero.classList.toggle('away',!e[0].isIntersecting); }).observe(hero);
 })();
 </script>
 </body>
