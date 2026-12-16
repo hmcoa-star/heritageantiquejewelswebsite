@@ -9,8 +9,10 @@ window.SITE = {
   instagram: "",   // full link, e.g. "https://www.instagram.com/heritageantiquejewels"
   firstdibs: "",   // full link to your 1stDibs storefront
   cities:    "",   // e.g. "London · Hong Kong · New York"
-  formKey:   ""    // Web3Forms access key: wish-list requests are then emailed to you directly.
-                  // Empty = the form opens a ready-written email to the address above instead.
+  formKey:   "",   // Web3Forms access key: every form on the site is then emailed to you directly.
+                  // Empty = the forms open a ready-written email to the address above instead.
+  formFiles: false // true once your Web3Forms plan accepts file attachments: "Sell to us" photos then
+                  // arrive with the message. false = visitors with photos are asked to attach them by email.
 };
 
 /* Eras used for "Browse by era". The first value is the code you type

@@ -161,6 +161,14 @@ nav.scrolled .nav-inner{padding:14px 40px}
 .cta .wish label{color:var(--ink)}
 .cta .wish input,.cta .wish textarea{border-color:rgba(26,26,23,.3)}
 .cta .wish .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.wish select{font:inherit;font-size:15px;letter-spacing:normal;text-transform:none;color:inherit;background:transparent;border:1px solid rgba(26,26,23,.3);padding:12px 14px;border-radius:0}
+.contact-box{max-width:640px;margin:40px auto 0}
+.contact-box .wish{margin:0}
+.contact-box .wish-small{text-align:left}
+.wish input[type=file]{padding:10px;font-size:14px}
+.join-form{gap:12px}
+.join-form label{color:var(--gold)}
+.join-form .btn{background:transparent;color:inherit;border-color:currentColor}
 @media (max-width:700px){.wish-row{grid-template-columns:1fr}.wish .btn{width:100%}}
 /* ---------- story ---------- */
 .story{background:var(--ivory);color:var(--ink);padding:150px 0}
@@ -612,10 +620,11 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
     <p class="reveal">Tell us what you're searching for and we'll write to you when it comes in. And if you have antique jewellery you're considering selling, we'd be honoured to take a look.</p>
     <div class="reveal" data-wish data-wish-button="Keep watch for me"></div>
     <div class="btns reveal">
-      <a class="btn solid" href="mailto:enquiries@heritageantiquejewels.com?subject=Collection%20enquiry">Email the house</a>
-      <a class="btn" href="mailto:enquiries@heritageantiquejewels.com?subject=Selling%20antique%20jewellery">Sell to us</a>
+      <a class="btn solid" href="#contact-box" data-open-contact="Collection enquiry" aria-controls="contact-box">Email the house</a>
+      <a class="btn" href="#contact-box" data-open-contact="Selling antique jewellery" aria-controls="contact-box">Sell to us</a>
       <a class="btn" data-wa="your collection" hidden href="#">WhatsApp</a>
     </div>
+    <div class="contact-box" id="contact-box" data-contact hidden></div>
   </div>
 </section>
 
@@ -650,7 +659,7 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
       <div>
         <h4>First to know</h4>
         <p style="font-size:14px;margin-bottom:14px">New pieces sell quickly. Join the list to see each arrival before it goes public.</p>
-        <a class="btn" href="mailto:enquiries@heritageantiquejewels.com?subject=Please%20add%20me%20to%20the%20new%20arrivals%20list">Join the list</a>
+        <div data-join></div>
       </div>
     </div>
     <div class="foot-base">
