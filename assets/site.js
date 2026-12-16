@@ -257,7 +257,7 @@
   // <div data-contact></div>: name, email, phone, topic and message
   function contactForm() {
     return '<form class="wish contact-form" novalidate>' +
-      '<label>Your message is about<select name="topic"><option value="Collection enquiry">Buying, or a piece in the collection</option><option value="Selling antique jewellery">Selling antique jewellery</option><option value="Other enquiry">Something else</option></select></label>' +
+      '<label>I would like to know more about<select name="topic"><option value="Collection enquiry">a piece in the collection</option><option value="Selling antique jewellery">selling my antique jewellery</option><option value="Other enquiry">something else</option></select></label>' +
       '<div class="wish-row"><label>Your name<input type="text" name="name" required autocomplete="name"></label>' +
       '<label>Your email<input type="email" name="email" required autocomplete="email"></label></div>' +
       '<label><span>Your phone <i>(optional)</i></span><input type="tel" name="phone" autocomplete="tel"></label>' +
@@ -265,7 +265,7 @@
       '<label class="sell-only" hidden><span>Photos <i>(optional, up to 5: front, back, clasp and any marks or hallmarks)</i></span><input type="file" name="photos" accept="image/*" multiple></label>' +
       '<p class="wish-small sell-only" hidden>Include anything you know: what it is, the metal and stones, any signature or hallmarks, size or weight, and where it came from.</p>' +
       '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button class="btn solid" type="submit">Send to the house</button>' +
+      '<button class="btn solid" type="submit">Send Enquiry</button>' +
       '<p class="wish-msg" role="status" hidden></p>' +
       '<p class="wish-small">We reply personally, usually within one working day.</p></form>';
   }
@@ -311,15 +311,15 @@
           .then(function (d) {
             if (d && d.success) {
               form.querySelectorAll('label, .wish-row, button, .wish-small').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
-              msgEl.textContent = 'Thank you, ' + name.split(' ')[0] + '. Your description and photos have reached the house and we will reply shortly.'; msgEl.hidden = false;
+              msgEl.textContent = 'Thank you, ' + name.split(' ')[0] + '. Your description and photos have reached us and we will reply shortly.'; msgEl.hidden = false;
             } else { throw new Error('upload refused'); }
           })
-          .catch(function () { b.disabled = false; b.textContent = 'Send to the house'; msgEl.textContent = 'The photos could not be sent. Please try again, or write to ' + (S.email || 'us') + ' and attach them.'; msgEl.hidden = false; });
+          .catch(function () { b.disabled = false; b.textContent = 'Send Enquiry'; msgEl.textContent = 'The photos could not be sent. Please try again, or write to ' + (S.email || 'us') + ' and attach them.'; msgEl.hidden = false; });
         return;
       }
       sendForm(form, topic + ' from ' + name, text, email, name,
         'Hello,\n\n' + message + '\n\n' + name + (phone ? '\n' + phone : '') + '\n',
-        'Thank you, ' + name.split(' ')[0] + '. Your message has reached the house and we will reply shortly.');
+        'Thank you, ' + name.split(' ')[0] + '. Your message has reached us and we will reply shortly.');
     });
   }
   // <form data-join>: one email field for the new-arrivals list
