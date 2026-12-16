@@ -1,9 +1,10 @@
 VIDEOS FOLDER
 
-Home page video (optional):
-  hero.mp4         - landscape, plays behind the headline on computers
-  hero-mobile.mp4  - portrait (optional), used on phones; if missing, hero.mp4 is used
-  Keep each clip 6-12 seconds, muted, MP4, under ~6MB. If no file is here, the photo shows instead.
+Home page film:
+  hero.mp4         - landscape, plays once, full screen, when the home page opens on computers
+  hero-mobile.mp4  - portrait, used on phones; if missing, hero.mp4 is used
+  When the film ends (or the visitor presses "Skip film" or scrolls), the photo and headline appear.
+  Muted MP4, under ~6MB. If no file is here, the photo shows straight away.
 
 Piece videos (optional):
   Name them after the piece, e.g. van-cleef-arpels-sapphire-ring.mp4,
