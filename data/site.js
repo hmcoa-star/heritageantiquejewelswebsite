@@ -14,8 +14,8 @@ window.SITE = {
   formKeys: {       // one Web3Forms key per form, so each arrives as its own form in Web3Forms
     contact: "61d3d79f-c03f-449e-af6e-c8c18d9a51f2",    // Write to Us (a piece in the collection / something else)
     selling: "7ae51e1d-1620-4c6c-aad8-03068134081f",    // Sell to Us
-    wish:    "",    // Keep watch for me
-    join:    ""     // new arrivals list in the footer
+    wish:    "38951c97-426d-4459-ba0d-fcb2dd213c1c",    // Keep watch for me
+    join:    "d1f523c3-1016-4b10-a319-10fa61be2fff"     // Private Previews (footer of the home page)
   },
   formFiles: false // true once your Web3Forms plan accepts file attachments: "Sell to us" photos then
                   // arrive with the message. false = visitors with photos are asked to attach them by email.
