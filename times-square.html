@@ -82,7 +82,12 @@ var TIMES_SQUARE_PIECES = [
     return all.filter(function (p) { return p.id === id && window.HAJ.available(p); })[0];
   }).filter(Boolean);
   // Pieces from data/pieces.js link to pieces/<id>.html, which needs the site root as base.
-  document.getElementById('ts-grid').innerHTML = list.map(function (p) { return window.HAJ.card(p, '/'); }).join('');
+  // On this page only: the Van Cleef ring shows its dark photo from the film, to match the other pieces.
+  var TS_THUMBS = { "van-cleef-arpels-sapphire-ring": "images/times-square/van-cleef-arpels-sapphire-ring-worn-sm" };
+  document.getElementById('ts-grid').innerHTML = list.map(function (p) {
+    var q = TS_THUMBS[p.id] ? Object.assign({}, p, { thumb: TS_THUMBS[p.id] }) : p;
+    return window.HAJ.card(q, '/');
+  }).join('');
   var subject = 'Enquiry from Times Square';
   var body = 'Hello, I saw your pieces at 5 Times Square and would like to know more about:\n\n';
   document.getElementById('ts-enquire').href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
