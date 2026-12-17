@@ -8,7 +8,7 @@ window.SITE = {
   whatsapp:  "",   // international format, digits only, e.g. "85291234567"
   instagram: "",   // full link, e.g. "https://www.instagram.com/heritageantiquejewels"
   firstdibs: "",   // full link to your 1stDibs storefront
-  cities:    "",   // e.g. "London · Hong Kong · New York"
+  cities:    "Geneva · New York · Hong Kong",   // shown in the footer of every page
   formKey:   "",   // Web3Forms access key used by any form below that has no key of its own.
                   // Empty everywhere = the forms open a ready-written email to the address above instead.
   formKeys: {       // one Web3Forms key per form, so each arrives as its own form in Web3Forms
