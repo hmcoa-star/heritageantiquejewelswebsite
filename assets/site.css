@@ -124,3 +124,19 @@ footer{background:var(--deep);color:rgba(245,240,231,.65);padding:60px 0 36px;fo
 .cta .wish .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 @media (max-width:700px){.wish-row{grid-template-columns:1fr}.wish .btn{width:100%}}
 .logo img{display:block;height:34px;width:auto;margin:0 auto}.foot .logo img,.foot-brand .logo img{margin:0;height:28px}@media (max-width:900px){.logo img{margin:0;height:26px}}
+/* header: keep the menu on one line and clear of the logo on narrower screens */
+@media (min-width:981px) and (max-width:1439px){
+  .top-inner{column-gap:24px;padding-left:32px;padding-right:32px}
+  .top nav{gap:22px;letter-spacing:.16em;white-space:nowrap}
+  .top .logo img{max-width:none}
+}
+@media (min-width:981px) and (max-width:1199px){
+  .top-inner{column-gap:20px;padding-left:24px;padding-right:24px}
+  .top nav{gap:16px;letter-spacing:.1em}
+  .top .logo img{height:26px}
+}
+@media (min-width:901px) and (max-width:980px){
+  .top-inner{grid-template-columns:auto 1fr;padding:12px 22px}
+  .top nav.left,.top nav.right a:not(.keep){display:none}
+  .top .logo{text-align:left}.top .logo img{margin:0;height:26px}
+}

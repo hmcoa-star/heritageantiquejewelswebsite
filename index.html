@@ -291,6 +291,17 @@ footer{background:var(--deep);color:rgba(245,240,231,.7);padding:100px 0 44px}
   .card{flex-basis:82vw}
 }
 .logo img{display:block;height:34px;width:auto;margin:0 auto}.foot .logo img,.foot-brand .logo img{margin:0;height:28px}@media (max-width:900px){.logo img{margin:0;height:26px}}
+/* menu: one line and clear of the logo on narrower screens */
+@media (min-width:981px) and (max-width:1439px){
+  .nav-inner,nav.scrolled .nav-inner{column-gap:24px;padding-left:32px;padding-right:32px}
+  .nav-links{gap:24px;letter-spacing:.18em;white-space:nowrap}
+  .nav-inner .logo img{max-width:none}
+}
+@media (min-width:981px) and (max-width:1199px){
+  .nav-inner,nav.scrolled .nav-inner{column-gap:20px;padding-left:24px;padding-right:24px}
+  .nav-links{gap:18px;letter-spacing:.12em}
+  .nav-inner .logo img{height:26px}
+}
 </style>
 </head>
 <body>
