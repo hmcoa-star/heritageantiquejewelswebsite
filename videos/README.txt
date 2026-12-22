@@ -1,9 +1,9 @@
 VIDEOS FOLDER
 
 Home page film:
-  hero.mp4         - landscape, plays once, full screen, when the home page opens on computers
+  hero.mp4         - landscape, plays full screen on a loop when the home page opens on computers
   hero-mobile.mp4  - portrait, used on phones; if missing, hero.mp4 is used
-  When the film ends (or the visitor presses "Skip film" or scrolls), the photo and headline appear.
+  When the visitor presses "Skip film" or scrolls, the film fades out and the photo and headline appear.
   Muted MP4, under ~6MB. If no file is here, the photo shows straight away.
 
 Piece videos (optional):
